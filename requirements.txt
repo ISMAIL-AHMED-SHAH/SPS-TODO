@@ -1,0 +1,4 @@
+# Dependencies for Todo Console Application
+# Generated based on spec requirements and constitution
+
+rich>=12.0.0

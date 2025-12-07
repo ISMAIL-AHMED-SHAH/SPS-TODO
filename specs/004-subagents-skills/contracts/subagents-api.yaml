@@ -1,0 +1,342 @@
+openapi: 3.0.0
+info:
+  title: Subagents and Skills API
+  version: 1.0.0
+  description: API for interacting with subagents and their skills in the Todo CLI project
+paths:
+  /subagents:
+    get:
+      summary: List all available subagents
+      responses:
+        '200':
+          description: List of subagents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subagent'
+  
+  /subagents/{subagentId}:
+    get:
+      summary: Get details about a specific subagent
+      parameters:
+        - name: subagentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Details of the subagent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subagent'
+        '404':
+          description: Subagent not found
+  
+  /subagents/{subagentId}/skills:
+    get:
+      summary: List all skills for a specific subagent
+      parameters:
+        - name: subagentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of skills for the subagent
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Skill'
+  
+  /subagents/{subagentId}/skills/{skillId}/execute:
+    post:
+      summary: Execute a specific skill of a subagent
+      parameters:
+        - name: subagentId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: skillId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Result of the skill execution
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: string
+                  metadata:
+                    type: object
+        '400':
+          description: Invalid input parameters
+        '404':
+          description: Subagent or skill not found
+
+  /phr:
+    post:
+      summary: Create a new Prompt History Record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PHR'
+      responses:
+        '201':
+          description: PHR created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PHR'
+  
+  /adr:
+    post:
+      summary: Create a new Architectural Decision Record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ADR'
+      responses:
+        '201':
+          description: ADR created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ADR'
+
+components:
+  schemas:
+    Subagent:
+      type: object
+      required:
+        - id
+        - name
+        - domain
+        - description
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the subagent
+        name:
+          type: string
+          description: Human-readable name of the subagent
+        domain:
+          type: string
+          description: The specific domain expertise of the subagent
+        description:
+          type: string
+          description: Brief description of what the subagent does
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/Skill'
+        config:
+          type: object
+          description: Configuration parameters for the subagent
+    
+    Skill:
+      type: object
+      required:
+        - id
+        - name
+        - purpose
+        - inputs
+        - outputs
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the skill
+        name:
+          type: string
+          description: Human-readable name of the skill
+        purpose:
+          type: string
+          description: Description of what the skill is designed to do
+        inputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Input'
+        outputs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Output'
+        behavior:
+          type: string
+          description: Description of how the skill behaves under different conditions
+        subagent_id:
+          type: string
+          description: Reference to the parent subagent
+    
+    Input:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          description: Name of the input parameter
+        type:
+          type: string
+          description: Type of the input parameter
+        required:
+          type: boolean
+          description: Whether this input is required
+        description:
+          type: string
+          description: Description of the input parameter
+    
+    Output:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          description: Name of the output parameter
+        type:
+          type: string
+          description: Type of the output parameter
+        description:
+          type: string
+          description: Description of the output parameter
+    
+    PHR:
+      type: object
+      required:
+        - title
+        - stage
+        - date
+        - surface
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the PHR
+        title:
+          type: string
+          description: Title of the PHR (3-7 words)
+        stage:
+          type: string
+          description: Stage of development
+          enum: [constitution, spec, plan, tasks, red, green, refactor, explainer, misc, general]
+        date:
+          type: string
+          format: date
+          description: ISO date in YYYY-MM-DD format
+        surface:
+          type: string
+          description: Surface type (agent, api, cli, web, etc.)
+        model:
+          type: string
+          description: AI model used
+        feature:
+          type: string
+          description: Feature name the PHR relates to
+        branch:
+          type: string
+          description: Git branch the PHR relates to
+        user:
+          type: string
+          description: User who initiated the interaction
+        command:
+          type: string
+          description: Command that was executed
+        labels:
+          type: array
+          items:
+            type: string
+        links:
+          type: object
+          properties:
+            spec:
+              type: string
+              format: uri
+            ticket:
+              type: string
+              format: uri
+            adr:
+              type: string
+              format: uri
+            pr:
+              type: string
+              format: uri
+        files:
+          type: array
+          items:
+            type: string
+        tests:
+          type: array
+          items:
+            type: string
+        prompt_text:
+          type: string
+          description: Full text of user prompt (verbatim)
+        response_text:
+          type: string
+          description: Key assistant output
+        outcome:
+          type: object
+          description: Outcome information
+    
+    ADR:
+      type: object
+      required:
+        - title
+        - date
+        - status
+        - content
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the ADR
+        title:
+          type: string
+          description: Title of the ADR
+        date:
+          type: string
+          format: date
+          description: ISO date in YYYY-MM-DD format
+        status:
+          type: string
+          description: Status of the decision
+          enum: [proposed, accepted, deprecated, superseded]
+        authors:
+          type: array
+          items:
+            type: string
+        content:
+          type: string
+          description: The full content of the ADR record
+        context:
+          type: string
+          description: The context that led to the decision
+        decision:
+          type: string
+          description: The decision that was made
+        consequences:
+          type: string
+          description: The consequences of the decision
