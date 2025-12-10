@@ -270,30 +270,51 @@ ehthumbs.db:encryptable
 *.swo
 *~
 ._*
-.DS_Store
-.DS_Store?
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+
+# Docker
+Dockerfile*  # Ignore any Dockerfile variations
+.dockerignore  # Ignore .dockerignore file if present
+*.dockerignore
+.docker
+.dockerenv
+
+# Frontend (Node.js/JavaScript/TypeScript)
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+.nycrc
+.nyc_output.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.next/
+out/
+.nuxt/
+public/
+.npm/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.min.js
+*.min.css
+*.min.map
+*.hot-update.json
+*.hot-update.js
+
+# Frontend (ESLint)
+.eslintcache
+
+# Frontend (Prettier)
+.prettierignore
+
+# Universal
 *.tmp
-*.temp
-*.log
-*.bak
-*.backup
 *.swp
-*.swo
-*~$
-*.~
-*#
-*%
-*.bak
-*.backup
-*.old
-*.orig
-*.rej
-*.log
-*.swp
-*.swo
-*~
-._*
+.vscode/
+.idea/
+*.log*
+.env*

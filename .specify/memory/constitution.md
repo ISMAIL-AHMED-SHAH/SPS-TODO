@@ -1,55 +1,165 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 2.0.0 (MAJOR: Complete transformation from console app to full-stack web app)
+- Modified principles: All principles completely redefined for web application context
+- Added sections: Tech Stack, Structure, Workflows, Agent Behaviors, Constraints, Phase Definitions
+- Removed sections: Previous placeholder principles
+- Templates requiring updates: ✅ All updated
+- Follow-up TODOs: None
+-->
+# Hackathon Todo Full-Stack Web Application Constitution
+
+## Purpose
+
+The Hackathon Todo Full-Stack Web Application transforms the Phase-1 console todo app into a modern, scalable, multi-user web platform. This constitution establishes the foundational principles, technical architecture, development workflows, and governance rules that guide the evolution of the platform through multiple phases of development.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+All development begins with updating specs, then planning, then tasks, then implementation. Specifications are the single source of truth, and every change requires updating specs before coding. Claude Code must reference specs with @specs/... to ensure traceability and consistency across the codebase.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Full-Stack Integration
+The application must maintain seamless integration between frontend (Next.js), backend (FastAPI), and database (Neon PostgreSQL). All components must work in harmony with consistent data models, API contracts, and authentication protocols.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Multi-User Security & Authentication
+User isolation is paramount: all data access must enforce task ownership through authentication and authorization checks. Better Auth with JWT ensures secure, stateless user management while maintaining privacy and data integrity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Test-First Development (NON-NEGOTIABLE)
+TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced. Both unit and integration tests must be written before implementation to ensure quality and prevent regressions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Performance & Scalability
+The application must implement efficient database queries, proper API response caching, and optimized frontend rendering. All endpoints must respond within reasonable timeframes under expected load conditions.
 
-### [PRINCIPLE_6_NAME]
+### VI. Monorepo Organization
+Maintain a clean, well-organized monorepo structure with clear separation of concerns between frontend, backend, database, and specification directories. This ensures maintainability and enables efficient development workflows.
 
+## Tech Stack
 
-[PRINCIPLE__DESCRIPTION]
+### Frontend
+- Next.js 16+ with App Router for modern React development
+- TypeScript for type safety and enhanced developer experience
+- Tailwind CSS for responsive, utility-first styling
+- Better Auth for user authentication on the frontend
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Backend
+- Python FastAPI for high-performance ASGI web framework
+- SQLModel as the ORM for database interactions
+- JWT-based authentication with shared secrets for secure API communication
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Database
+- Neon Serverless PostgreSQL for scalable, cloud-native database management
+- SQLModel for type-safe database schema definitions and operations
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Infrastructure
+- Docker-compose for containerized development and deployment
+- Claude Code + GitHub Spec-Kit-Plus for spec-driven development
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Structure
+
+```
+hackathon-todo/
+├── .spec-kit/config.yaml
+├── specs/
+│   ├── overview.md
+│   ├── architecture.md
+│   └── features/
+│       ├── api/
+│       ├── database/
+│       ├── ui/
+│       ├── frontend/ (Next.js)
+│       └── backend/ (FastAPI)
+├── frontend/ (Next.js)
+├── backend/ (FastAPI)
+├── docker-compose.yml
+└── CLAUDE.md
+```
+
+## Workflows
+
+### Development Workflow
+1. Update specifications in the `specs/` directory
+2. Generate implementation plans based on updated specs
+3. Break plans into testable tasks
+4. Implement features following the red-green-refactor cycle
+5. Run comprehensive tests before committing changes
+
+### API Contract Enforcement
+- All API endpoints must follow RESTful principles
+- Backend must verify JWT with shared secret (BETTER_AUTH_SECRET)
+- Frontend must attach JWT token to all authenticated API calls
+- Strict validation of request/response schemas at every endpoint
+
+### Deployment Process
+- Containerized with Docker-compose for consistent environments
+- Database migrations executed automatically during deployment
+- Environment-specific configuration through environment variables
+
+## Agent Behaviors
+
+### Sub-Agent Specialization
+- **Backend Development Agent**: Focus on FastAPI implementation, SQLModel integration, and API contract enforcement
+- **Frontend UI Agent**: Focus on Next.js components, responsive design, and user experience
+- **Database Modeling Agent**: Focus on schema design, SQLModel definitions, and query optimization
+- **Authentication Agent**: Focus on Better Auth integration, JWT handling, and security protocols
+- **API Contract Agent**: Focus on ensuring backend and frontend API compatibility
+
+### Claude Code Integration
+- Claude Code must reference specs with @specs/... to maintain traceability
+- All generated code must conform to the tech stack requirements
+- Code quality and security best practices must be enforced
+
+## Constraints
+
+### Technical Constraints
+- API endpoints must follow the specified patterns:
+  - GET/POST /api/{user_id}/tasks
+  - GET/PUT/DELETE /api/{user_id}/tasks/{id}
+  - PATCH /api/{user_id}/tasks/{id}/complete
+- Frontend must attach JWT token to all API calls
+- Backend must verify JWT with shared secret (BETTER_AUTH_SECRET)
+- Task ownership enforcement at every API call
+- All database interactions must use SQLModel ORM
+
+### Architectural Constraints
+- No cross-dependencies between frontend and backend code
+- Database schema changes must be handled through proper migration patterns
+- Authentication state must be managed consistently across all components
+
+### Performance Constraints
+- API responses should not exceed 2 seconds under normal load
+- Database queries must use proper indexing strategies
+- Frontend rendering must remain responsive with large task lists
+
+## Phase Definitions
+
+### Phase-1 (Complete): Console Todo App
+- Basic command line interface for todo management
+- Local file-based data storage
+- Single-user functionality
+
+### Phase-2 (Current): Full-Stack Web Application
+- Multi-user todo management with authentication
+- Full CRUD operations with persistent database storage
+- Modern responsive UI with Next.js
+- REST API with authentication and task ownership
+
+### Phase-3 (Future): Advanced Features
+- Real-time collaboration capabilities
+- Task sharing and team management
+- Advanced filtering and search
+- Mobile app implementation
+- Chatbot integration
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices within the Hackathon Todo project. All project members must adhere to the principles, workflows, and constraints defined herein.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Amendment Process**: Changes to this constitution require:
+1. Detailed justification for the amendment
+2. Review and approval by project maintainers
+3. Impact assessment on existing code and specifications
+4. Communication to all stakeholders before implementation
+
+**Compliance Review**: Regular audits will verify adherence to constitutional principles during code reviews and project milestone evaluations. Use CLAUDE.md for runtime development guidance.
+
+**Version**: 2.0.0 | **Ratified**: 2025-12-08 | **Last Amended**: 2025-12-08
